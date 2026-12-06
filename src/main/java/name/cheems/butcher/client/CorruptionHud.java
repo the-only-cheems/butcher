@@ -47,5 +47,11 @@ public final class CorruptionHud {
         int y = context.getScaledWindowHeight() - 5 - ICON_SIZE;
 
         context.drawTexture(texture, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+
+        int corruption = CorruptionClientData.getCorruption();
+
+        String corruptionText = String.valueOf(corruption);
+
+        context.drawCenteredTextWithShadow(client.textRenderer, corruptionText, x+ICON_SIZE/2, y+(ICON_SIZE-8)/2, 0xFFFFFF);
     }
 }

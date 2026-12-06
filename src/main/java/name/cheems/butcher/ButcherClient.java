@@ -50,7 +50,7 @@ public class ButcherClient implements ClientModInitializer {
 
         //More Corruption Stuff
         ClientPlayNetworking.registerGlobalReceiver(CorruptionStagePayload.ID,
-                (payload, context) -> context.client().execute(() -> CorruptionClientData.setStage(payload.stage())));
+                (payload, context) -> context.client().execute(() -> CorruptionClientData.setData(payload.stage(),payload.corruption())));
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> CorruptionClientData.reset());
 
