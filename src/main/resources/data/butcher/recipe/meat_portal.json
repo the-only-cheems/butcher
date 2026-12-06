@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "fff",
+    "fbf",
+    "fff"
+  ],
+  "key": {
+    "f": {
+      "item": "butcher:flesh_block"
+    },
+    "b": {
+      "item": "butcher:blood_bucket"
+    }
+  },
+  "result": {
+    "id": "butcher:meat_portal",
+    "count": 2
+  }
+}

@@ -7,6 +7,7 @@ import name.cheems.butcher.commands.ModCommands;
 import name.cheems.butcher.damage.ModDamageTypes;
 import name.cheems.butcher.effect.ModEffects;
 import name.cheems.butcher.entity.ModEntities;
+import name.cheems.butcher.event.MeatGrowthAnimation;
 import name.cheems.butcher.fluid.ModFluids;
 import name.cheems.butcher.item.ModItemGroups;
 import name.cheems.butcher.item.ModItems;
@@ -51,6 +52,7 @@ public class Butcher implements ModInitializer {
 		ModRecipies.registerRecipes();
 		ModCommands.register();
 		ModEntities.registerModEntities();
+		MeatGrowthAnimation.register();
 
 		//Freaky Deaky Corruption Shit
 		CorruptionSync.registerCommon();

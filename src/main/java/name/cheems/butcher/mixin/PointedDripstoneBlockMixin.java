@@ -1,6 +1,7 @@
 package name.cheems.butcher.mixin;
 
 import name.cheems.butcher.Butcher;
+import name.cheems.butcher.event.BloodGrowthHandler;
 import name.cheems.butcher.fluid.ModFluids;
 import name.cheems.butcher.particle.ModParticles;
 import net.minecraft.block.BlockState;
@@ -21,9 +22,8 @@ public class PointedDripstoneBlockMixin {
 
     @Inject(
             method = "createParticle(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/fluid/Fluid;)V",
-            at = @At("HEAD"),
-            cancellable = true
-    )
+            at = @At("HEAD"), cancellable = true)
+
     private static void butcher$customDripParticle(World world, BlockPos pos, BlockState state, Fluid fluid, CallbackInfo ci) {
         if (fluid == ModFluids.STILL_BLOOD) {
 
@@ -45,5 +45,23 @@ public class PointedDripstoneBlockMixin {
             // Stop vanilla from spawning the water/lava particle
             ci.cancel();
         }
+    }
+
+    @Inject(method = "dripTick", at = @At("HEAD"))
+    private static void butcher$bloodGrowth(BlockState state, ServerWorld world, BlockPos pos, float dripChance, CallbackInfo ci) {
+        if (!world.getFluidState(pos.up(2)).isOf(ModFluids.STILL_BLOOD)) {
+            return;
+        }
+
+        // I initially used the water drip chance, but I prefer this.
+        if (dripChance >= 1.0F) {
+            return;
+        }
+
+        if (!PointedDripstoneBlock.canDrip(state)) {
+            return;
+        }
+
+        BloodGrowthHandler.trySpawnCreature(world, pos);
     }
 }

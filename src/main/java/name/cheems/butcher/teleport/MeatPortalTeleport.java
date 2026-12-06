@@ -148,18 +148,11 @@ public class MeatPortalTeleport {
 
             double progress = (double) tick / ANIMATION_TICKS;
 
-            double eased =
-                    1.0 - ((1.0 - progress) * (1.0 - progress));
+            double eased = 1.0 - ((1.0 - progress) * (1.0 - progress));
 
-            double y =
-                    destinationY - ANIMATION_DISTANCE
-                            + (eased * ANIMATION_DISTANCE);
+            double y = destinationY - ANIMATION_DISTANCE + (eased * ANIMATION_DISTANCE);
 
-            player.requestTeleport(
-                    destinationX,
-                    y,
-                    destinationZ
-            );
+            player.requestTeleport(destinationX, y, destinationZ);
 
             spawnExitParticles();
 

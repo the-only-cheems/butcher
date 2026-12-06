@@ -1,6 +1,7 @@
 package name.cheems.butcher.item.custom;
 
 import name.cheems.butcher.entity.MeatHookEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -29,9 +30,9 @@ public class MeatHookItem extends Item {
 
             world.spawnEntity(hook);
 
-            if (!user.getAbilities().creativeMode) {
-                stack.decrement(1);
-            }
+            user.getItemCooldownManager().set(this, 300);
+
+            stack.damage(1, user, LivingEntity.getSlotForHand(hand));
         }
 
         return TypedActionResult.success(stack, world.isClient);

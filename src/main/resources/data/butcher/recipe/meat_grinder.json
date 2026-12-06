@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dsd",
+    "iii"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stonecutter"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "d": {
+      "item": "minecraft:cobbled_deepslate"
+    }
+  },
+  "result": {
+    "id": "butcher:meat_grinder",
+    "count": 1
+  }
+}
