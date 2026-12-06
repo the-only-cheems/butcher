@@ -18,6 +18,8 @@ public class ModSounds {
 
     public static final SoundEvent SHOP_DOOR_BELL = regiseterSoundEvent("shop_door_bell");
 
+    public static final SoundEvent STUN_GUN = regiseterSoundEvent("stun_gun");
+
 
     public static final BlockSoundGroup FLESH_BLOCK_SOUNDS = new BlockSoundGroup(1f,1f,
             FLESH_BLOCK_BREAK, FLESH_BLOCK_STEP, FLESH_BLOCK_PLACE, FLESH_BLOCK_HIT, FLESH_BLOCK_FALL);

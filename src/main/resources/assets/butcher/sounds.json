@@ -40,5 +40,11 @@
     "sounds" : [
       "butcher:shop_door_bell"
     ]
+  },
+  "stun_gun": {
+    "subtitle": "sounds.butcher.stun_gun",
+    "sounds" : [
+      "butcher:stun_gun"
+    ]
   }
 }
