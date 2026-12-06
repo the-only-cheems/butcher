@@ -1,10 +1,7 @@
 package name.cheems.butcher.item;
 
 import name.cheems.butcher.Butcher;
-import name.cheems.butcher.item.custom.BleedItem;
-import name.cheems.butcher.item.custom.CorruptedFoodItem;
-import name.cheems.butcher.item.custom.RazorItem;
-import name.cheems.butcher.item.custom.SyringeItem;
+import name.cheems.butcher.item.custom.*;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -20,6 +17,9 @@ public class ModItems {
     public static final Item STEAK_KNIFE = registerItem("steak_knife", new BleedItem(new Item.Settings().attributeModifiers(SwordItem.createAttributeModifiers(ToolMaterials.DIAMOND, 3, -2.4F))));
     public static final Item SKINNING_KNIFE = registerItem("skinning_knife", new BleedItem(new Item.Settings().attributeModifiers(SwordItem.createAttributeModifiers(ToolMaterials.IRON, 2, -2.4F))));
     public static final Item MEAT_INJECTOR = registerItem("meat_injector", new SyringeItem(new Item.Settings()));
+    public static final Item STUN_GUN = registerItem("stun_gun", new StunGunItem(new Item.Settings()));
+    public static final Item MEAT_HOOK = registerItem("meat_hook", new MeatHookItem(new Item.Settings()));
+
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(Butcher.MOD_ID, name), item);

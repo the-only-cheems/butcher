@@ -31,6 +31,7 @@ public class ModItemGroups {
                         entries.add(ModItems.BONE_SAW);
                         entries.add(ModItems.STEAK_KNIFE);
                         entries.add(ModItems.MEAT_INJECTOR);
+                        entries.add(ModItems.STUN_GUN);
 
                         entries.add(ModBlocks.MEAT_GRINDER);
                         entries.add(ModBlocks.SHOP_BELL);

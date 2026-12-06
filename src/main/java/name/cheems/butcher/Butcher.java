@@ -6,6 +6,7 @@ import name.cheems.butcher.block.entity.ModBlockEntities;
 import name.cheems.butcher.commands.ModCommands;
 import name.cheems.butcher.damage.ModDamageTypes;
 import name.cheems.butcher.effect.ModEffects;
+import name.cheems.butcher.entity.ModEntities;
 import name.cheems.butcher.fluid.ModFluids;
 import name.cheems.butcher.item.ModItemGroups;
 import name.cheems.butcher.item.ModItems;
@@ -16,6 +17,7 @@ import name.cheems.butcher.sound.ModSounds;
 import name.cheems.butcher.teleport.MeatPortalTeleport;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -48,6 +50,7 @@ public class Butcher implements ModInitializer {
 		ModScreenHandlers.registerScreenHandlers();
 		ModRecipies.registerRecipes();
 		ModCommands.register();
+		ModEntities.registerModEntities();
 
 		//Freaky Deaky Corruption Shit
 		CorruptionSync.registerCommon();
@@ -65,6 +68,23 @@ public class Butcher implements ModInitializer {
 					CorruptionManager.get(server).onPlayerLeave(handler.player.getUuid());
 				}
 		);
+
+		EntitySleepEvents.STOP_SLEEPING.register((player, world) -> {
+			if (player instanceof ServerPlayerEntity serverPlayer){
+				CorruptionManager corruption = CorruptionManager.get(serverPlayer.getServer());
+
+				if (corruption.getCorruption(player.getUuid()) > 0) {
+
+					corruption.removeCorruption(serverPlayer.getUuid(), 30);
+
+					//IDE is stupid, not you
+					ServerPlayerEntity playerEntity = (ServerPlayerEntity) player;
+
+					playerEntity.sendMessage(net.minecraft.text.Text.literal("The Corruption starts to fade. Current corruption: "
+							+ corruption.getCorruption(player.getUuid())), true);
+				}
+			}
+		});
 	}
 
 	public static Identifier id(String path) {

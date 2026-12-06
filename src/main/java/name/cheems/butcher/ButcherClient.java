@@ -4,6 +4,8 @@ import name.cheems.butcher.block.entity.ModBlockEntities;
 import name.cheems.butcher.block.entity.renderer.ToolRackEntityRenderer;
 import name.cheems.butcher.client.CorruptionClientData;
 import name.cheems.butcher.client.CorruptionHud;
+import name.cheems.butcher.entity.ModEntities;
+import name.cheems.butcher.entity.client.MeatHookRenderer;
 import name.cheems.butcher.fluid.ModFluids;
 import name.cheems.butcher.particle.BloodParticle;
 import name.cheems.butcher.particle.ModParticles;
@@ -16,6 +18,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
@@ -26,6 +29,8 @@ import net.minecraft.util.Identifier;
 public class ButcherClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+
+        EntityRendererRegistry.register(ModEntities.MEAT_HOOK, MeatHookRenderer::new);
 
         ParticleFactoryRegistry.getInstance().register(ModParticles.BLOOD_PARTICLE, BloodParticle.Factory::new);
 
