@@ -31,6 +31,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.MEAT_INJECTOR, Models.HANDHELD);
         itemModelGenerator.register(ModFluids.BLOOD_BUCKET, Models.GENERATED);
         itemModelGenerator.register(ModItems.MEAT_HOOK, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.STUN_GUN, Models.HANDHELD);
+
 
 
     }

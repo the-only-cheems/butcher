@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " n ",
+    "n n"
+  ],
+  "key": {
+    "n": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "butcher:shop_bell",
+    "count": 1
+  }
+}

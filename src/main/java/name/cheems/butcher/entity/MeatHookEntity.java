@@ -30,6 +30,14 @@ public class MeatHookEntity extends ThrownEntity {
         if (this.getWorld().isClient) return;
 
         if(entityHitResult.getEntity() instanceof LivingEntity target){
+
+            boolean alreadyHooked = !this.getWorld().getEntitiesByClass(MeatHookEntity.class, target.getBoundingBox().expand(0.1), hook -> hook != this && hook.hookedEntity == target).isEmpty();
+
+            if (alreadyHooked) {
+                this.discard();
+                return;
+            }
+
             hookedEntity = target;
 
             this.setNoGravity(true);

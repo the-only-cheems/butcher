@@ -3,8 +3,8 @@
   "category": "equipment",
   "pattern": [
     " dd",
-    "ds",
-    "s"
+    "ds ",
+    "s  "
   ],
   "key": {
     "s": {
