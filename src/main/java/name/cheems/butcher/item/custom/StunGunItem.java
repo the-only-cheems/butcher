@@ -23,7 +23,7 @@ public class StunGunItem extends Item {
     public ActionResult useOnEntity(ItemStack stack, PlayerEntity user, LivingEntity entity, Hand hand) {
         World world = user.getWorld();
 
-        if (!world.isClient){
+        if (!world.isClient && !user.getItemCooldownManager().isCoolingDown(this)){
             entity.addStatusEffect(
                     new StatusEffectInstance(
                             StatusEffects.BLINDNESS,
