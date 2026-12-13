@@ -31,6 +31,8 @@ public final class CorruptionManager extends PersistentState {
 
     private final Map<UUID, Long> lastDecayTick = new HashMap<>();
 
+    private final Map<UUID, Integer> lastStage = new HashMap<>();
+
     private CorruptionManager() {
     }
 
@@ -63,10 +65,17 @@ public final class CorruptionManager extends PersistentState {
     }
 
     private void updateItchingEffect(ServerPlayerEntity player) {
-        int stage = getStage(player.getUuid());
+        UUID playerId = player.getUuid();
+        int stage = getStage(playerId);
+
+        Integer previousStage = lastStage.put(playerId, stage);
+
+        // Only remove itching when the player changes stage, this is why the itching was broken :P
+        if (previousStage != null && previousStage != stage) {
+            player.removeStatusEffect(ModEffects.ITCHING);
+        }
 
         if (stage == 0 || stage == 3) {
-            player.removeStatusEffect(ModEffects.ITCHING);
             return;
         }
 
@@ -74,7 +83,7 @@ public final class CorruptionManager extends PersistentState {
 
         StatusEffectInstance currentEffect = player.getStatusEffect(ModEffects.ITCHING);
 
-        if (currentEffect == null || currentEffect.getAmplifier() != amplifier || currentEffect.getDuration() <= 10) {
+        if (currentEffect == null || currentEffect.getAmplifier() != amplifier || currentEffect.getDuration() <= 20) {
 
             player.addStatusEffect(new StatusEffectInstance(ModEffects.ITCHING, 200, amplifier, false, false, true));
         }
@@ -185,6 +194,7 @@ public final class CorruptionManager extends PersistentState {
 
     public void onPlayerLeave(UUID playerId) {
         lastDecayTick.remove(playerId);
+        lastStage.remove(playerId);
     }
 
     private static CorruptionManager fromNbt(NbtCompound nbt) {

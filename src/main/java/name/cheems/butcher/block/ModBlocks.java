@@ -19,7 +19,7 @@ public class ModBlocks {
             new Block(AbstractBlock.Settings.create().strength(0.5f).sounds(ModSounds.FLESH_BLOCK_SOUNDS)));
 
     public static final Block MEAT_PORTAL = registerBlock("meat_portal",
-            new MeatPortalBlock(AbstractBlock.Settings.create().strength(1f).requiresTool().sounds(ModSounds.FLESH_BLOCK_SOUNDS)));
+            new MeatPortalBlock(AbstractBlock.Settings.create().strength(1f).sounds(ModSounds.FLESH_BLOCK_SOUNDS)));
 
     public static final Block FLESH_LAYER = registerBlock("flesh_layer",
             new FleshLayerBlock(AbstractBlock.Settings.create().strength(0.5f).sounds(ModSounds.FLESH_BLOCK_SOUNDS)));
