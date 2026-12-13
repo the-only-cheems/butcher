@@ -77,7 +77,7 @@ public class Butcher implements ModInitializer {
 
 				if (corruption.getCorruption(player.getUuid()) > 0) {
 
-					corruption.removeCorruption(serverPlayer.getUuid(), 30);
+					corruption.removeCorruption(serverPlayer.getUuid(), 10);
 
 					//IDE is stupid, not you
 					ServerPlayerEntity playerEntity = (ServerPlayerEntity) player;
