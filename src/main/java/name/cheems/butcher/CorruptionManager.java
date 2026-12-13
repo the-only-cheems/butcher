@@ -1,6 +1,7 @@
 package name.cheems.butcher;
 
 import name.cheems.butcher.effect.ModEffects;
+import name.cheems.butcher.particle.ModParticles;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
@@ -9,6 +10,7 @@ import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.PersistentStateManager;
 import net.minecraft.world.World;
@@ -148,9 +150,30 @@ public final class CorruptionManager extends PersistentState {
         updateItchingEffect(player);
 
         UUID playerId = player.getUuid();
+
+        int stage = getStage(playerId);
+
         long now = player.getServerWorld().getTime();
 
         Long previous = lastDecayTick.putIfAbsent(playerId, now);
+
+        if (stage == 3){
+            int random = (int)(Math.random() * 6);
+
+            if (random == 1){
+                player.getServerWorld().spawnParticles(
+                        ModParticles.BLOOD_PARTICLE,
+                        player.getX(),
+                        player.getY() + 1,
+                        player.getZ(),
+                        1,
+                        0.2,
+                        0.2,
+                        0.2,
+                        0.0
+                );
+            }
+        }
 
         if (previous == null) {
             return;
