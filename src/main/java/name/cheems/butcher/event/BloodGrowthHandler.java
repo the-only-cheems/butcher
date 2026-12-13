@@ -45,10 +45,11 @@ public class BloodGrowthHandler {
 
         Butcher.LOGGER.info("BLOOD GROWTH CONDITIONS PASSED!");
 
-        EntityType<?> entityType = switch (random.nextInt(4)) {
+        EntityType<?> entityType = switch (random.nextInt(5)) {
             case 0 -> EntityType.COW;
             case 1 -> EntityType.CHICKEN;
             case 2 -> EntityType.PIG;
+            case 3 -> EntityType.SHEEP;
             default -> EntityType.VILLAGER;
         };
 
