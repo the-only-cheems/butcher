@@ -21,6 +21,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.FLESH_LAYER);
         addDrop(ModBlocks.SHOP_BELL);
         addDrop(ModBlocks.TOOL_RACK);
+        addDrop(ModBlocks.MEAT_GRINDER);
 
     }
 }

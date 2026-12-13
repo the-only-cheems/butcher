@@ -6,24 +6,17 @@ import name.cheems.butcher.sound.ModSounds;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.*;
 import name.cheems.butcher.Butcher;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemGroups;
+import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
 
 public class ModBlocks {
 
     public static final Block FLESH_BLOCK = registerBlock("flesh_block",
-            new FallingBlock(AbstractBlock.Settings.create().strength(0.5f).sounds(ModSounds.FLESH_BLOCK_SOUNDS)) {
-                @Override
-                protected MapCodec<? extends FallingBlock> getCodec() {
-                    return null;
-                }
-            });
+            new Block(AbstractBlock.Settings.create().strength(0.5f).sounds(ModSounds.FLESH_BLOCK_SOUNDS)));
 
     public static final Block MEAT_PORTAL = registerBlock("meat_portal",
             new MeatPortalBlock(AbstractBlock.Settings.create().strength(1f).requiresTool().sounds(ModSounds.FLESH_BLOCK_SOUNDS)));
@@ -35,7 +28,7 @@ public class ModBlocks {
             new BloodCauldronBlock(AbstractBlock.Settings.create()));
 
     public static final Block MEAT_GRINDER = registerBlock("meat_grinder",
-            new MeatGrinderBlock(AbstractBlock.Settings.create().nonOpaque()));
+            new MeatGrinderBlock(AbstractBlock.Settings.create().strength(1f).nonOpaque()));
 
     public static final Block SHOP_BELL = registerBlock("shop_bell",
             new ShopBellBlock(AbstractBlock.Settings.create().nonOpaque()));

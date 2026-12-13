@@ -199,9 +199,7 @@ public class MeatGrinderEntity extends BlockEntity implements ImplementedInvento
 
         ItemStack currentStack = getStack(slot);
 
-        return currentStack.isEmpty()
-                || ItemStack.areItemsAndComponentsEqual(
-                currentStack, output);
+        return currentStack.isEmpty() || ItemStack.areItemsAndComponentsEqual(currentStack, output);
     }
 
     private boolean canInsertAmountIntoSlot(
@@ -209,12 +207,9 @@ public class MeatGrinderEntity extends BlockEntity implements ImplementedInvento
 
         ItemStack currentStack = getStack(slot);
 
-        int currentCount = currentStack.isEmpty()
-                ? 0 : currentStack.getCount();
+        int currentCount = currentStack.isEmpty() ? 0 : currentStack.getCount();
 
-        int maxCount = currentStack.isEmpty()
-                ? output.getMaxCount()
-                : currentStack.getMaxCount();
+        int maxCount = currentStack.isEmpty() ? output.getMaxCount() : currentStack.getMaxCount();
 
         return currentCount + output.getCount() <= maxCount;
     }

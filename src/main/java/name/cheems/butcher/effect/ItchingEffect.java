@@ -15,24 +15,7 @@ public class ItchingEffect extends StatusEffect {
 
     @Override
     public boolean applyUpdateEffect(LivingEntity entity, int amplifier) {
-
-        if (entity instanceof PlayerEntity player && !player.getWorld().isClient()) {
-
-            // Stupid maths I don't really understand but it works
-            double angle = player.getRandom().nextDouble() * Math.PI * 2;
-
-            Vec3d direction = new Vec3d(Math.cos(angle), 0, Math.sin(angle));
-
-            double strength = 0.4;
-
-            player.setVelocity(direction.x * strength, 0.2, direction.z * strength);
-
-            player.velocityModified = true;
-
-            Butcher.LOGGER.info("Player hit");
-
-            return super.applyUpdateEffect(entity, amplifier);
-        } else if (!entity.getWorld().isClient()) {
+        if (!entity.getWorld().isClient()) {
             double angle = entity.getRandom().nextDouble() * Math.PI * 2;
 
             Vec3d direction = new Vec3d(Math.cos(angle), 0, Math.sin(angle));
@@ -43,11 +26,9 @@ public class ItchingEffect extends StatusEffect {
 
             entity.velocityModified = true;
 
-            Butcher.LOGGER.info("Entity hit");
-
-            return super.applyUpdateEffect(entity, amplifier);
         }
-        return false;
+
+        return super.applyUpdateEffect(entity, amplifier);
     }
 
     @Override
