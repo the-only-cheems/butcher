@@ -25,6 +25,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.FLESH_BLOCK);
                         entries.add(ModBlocks.FLESH_LAYER);
                         entries.add(ModBlocks.MEAT_PORTAL);
+                        entries.add(ModBlocks.FLESH_LANTERN);
 
                         entries.add(ModItems.RAZOR);
                         entries.add(ModItems.CLEAVER);

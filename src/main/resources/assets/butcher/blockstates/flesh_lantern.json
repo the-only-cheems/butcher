@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "butcher:block/flesh_lantern"
+    },
+    "hanging=true": {
+      "model": "butcher:block/flesh_lantern_hanging"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import name.cheems.butcher.sound.ModSounds;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.*;
 import name.cheems.butcher.Butcher;
+import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -35,6 +36,12 @@ public class ModBlocks {
 
     public static final Block TOOL_RACK = registerBlock("tool_rack",
             new ToolRackBlock(AbstractBlock.Settings.create().nonOpaque()));
+
+    public static final Block FLESH_LANTERN = registerBlock("flesh_lantern",
+            new LanternBlock(AbstractBlock.Settings.create()
+                    .mapColor(MapColor.DARK_RED).solid().strength(3.5F)
+                    .sounds(ModSounds.FLESH_BLOCK_SOUNDS).luminance(state -> 15)
+                    .nonOpaque().pistonBehavior(PistonBehavior.DESTROY)));
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);
