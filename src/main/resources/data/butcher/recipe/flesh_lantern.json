@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " x ",
+    "xtx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "butcher:mystery_meat"
+    },
+    "t": {
+      "item": "minecraft:torch"
+    }
+  },
+  "result": {
+    "id": "butcher:flesh_lantern",
+    "count": 1
+  }
+}

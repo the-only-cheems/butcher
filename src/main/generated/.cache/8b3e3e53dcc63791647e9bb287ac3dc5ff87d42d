@@ -1,6 +1,7 @@
-// 1.21.1	2026-12-15T20:48:18.6486078	Butcher/Block Loot Tables
+// 1.21.1	2026-12-15T23:48:36.2441994	Butcher/Block Loot Tables
 155d190f7f85e97d23fc02ccac3447eea14670e2 data\butcher\loot_table\blocks\shop_bell.json
 bf2f6f2b6c996a4599d4278f6acb97944712a2be data\butcher\loot_table\blocks\meat_portal.json
+a7543c453f3b9678c73905df61bed91b0fc74702 data\butcher\loot_table\blocks\flesh_lantern.json
 9f371957abda982ec8a975e5e94351de20db7f59 data\butcher\loot_table\blocks\flesh_layer.json
 951d61312759a5077246f58065576a08cc3ba3ed data\butcher\loot_table\blocks\meat_grinder.json
 5ee132ebb6b3f190a4ef37a00e77ccc58e1540e3 data\butcher\loot_table\blocks\tool_rack.json

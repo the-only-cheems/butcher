@@ -1,5 +1,6 @@
 package name.cheems.butcher;
 
+import name.cheems.butcher.block.ModBlocks;
 import name.cheems.butcher.block.entity.ModBlockEntities;
 import name.cheems.butcher.block.entity.renderer.ToolRackEntityRenderer;
 import name.cheems.butcher.client.CorruptionClientData;
@@ -31,6 +32,8 @@ public class ButcherClient implements ClientModInitializer {
     public void onInitializeClient() {
 
         EntityRendererRegistry.register(ModEntities.MEAT_HOOK, MeatHookRenderer::new);
+
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.FLESH_LANTERN, RenderLayer.getCutout());
 
         ParticleFactoryRegistry.getInstance().register(ModParticles.BLOOD_PARTICLE, BloodParticle.Factory::new);
 
