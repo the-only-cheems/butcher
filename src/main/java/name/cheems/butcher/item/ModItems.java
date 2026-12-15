@@ -19,6 +19,7 @@ public class ModItems {
     public static final Item MEAT_INJECTOR = registerItem("meat_injector", new SyringeItem(new Item.Settings()));
     public static final Item STUN_GUN = registerItem("stun_gun", new StunGunItem(new Item.Settings()));
     public static final Item MEAT_HOOK = registerItem("meat_hook", new MeatHookItem(new Item.Settings()));
+    public static final Item RIB = registerItem("rib", new Item(new Item.Settings()));
 
 
     private static Item registerItem(String name, Item item) {

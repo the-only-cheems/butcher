@@ -22,7 +22,7 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.Objects;
 
-public class RazorItem extends Item {
+public class RazorItem extends BleedItem {
     public RazorItem(Settings settings) {
         super(settings);
     }
@@ -110,28 +110,4 @@ public class RazorItem extends Item {
 
         return stack;
     }
-
-    @Override
-    public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        return true;
-    }
-
-    @Override
-    public void postDamageEntity(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.damage(1, attacker, EquipmentSlot.MAINHAND);
-
-
-
-        target.addStatusEffect(new StatusEffectInstance(ModEffects.BLEED,
-                120,
-                0,
-                false,
-                false,
-                true));
-
-        if (target.getType().isIn(ModEntityTags.CAN_BE_BUTCHERED)) {
-            target.dropItem(ModItems.MYSTERY_MEAT, 1);
-        }
-    }
-
 }
