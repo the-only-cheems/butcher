@@ -242,4 +242,16 @@ public final class CorruptionManager extends PersistentState {
 
         return manager;
     }
+
+    public boolean activateCorruptionTotem(ServerPlayerEntity player){
+        UUID playerId = player.getUuid();
+
+        if(getCorruption(playerId) < MAX_CORRUPTION){
+            return false;
+        }
+
+        removeCorruption(playerId, MAX_CORRUPTION);
+
+        return true;
+    }
 }

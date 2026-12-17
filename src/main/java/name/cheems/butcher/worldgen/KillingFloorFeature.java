@@ -27,7 +27,8 @@ public class KillingFloorFeature extends Feature<DefaultFeatureConfig> {
 
     private static final List<Identifier> CORRIDORS = List.of(
             Identifier.of(Butcher.MOD_ID, "kf_boxes"),
-            Identifier.of(Butcher.MOD_ID, "kf_meat")
+            Identifier.of(Butcher.MOD_ID, "kf_meat"),
+            Identifier.of(Butcher.MOD_ID, "kf_blank")
     );
 
     public KillingFloorFeature() {
@@ -91,7 +92,7 @@ public class KillingFloorFeature extends Feature<DefaultFeatureConfig> {
                 Block.NOTIFY_LISTENERS
         );
 
-        Butcher.LOGGER.info("Structure placement result: {}", placed);
+        //Butcher.LOGGER.info("Structure placement result: {}", placed);
 
         return placed;
     }

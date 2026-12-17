@@ -7,6 +7,8 @@ import name.cheems.butcher.commands.ModCommands;
 import name.cheems.butcher.damage.ModDamageTypes;
 import name.cheems.butcher.effect.ModEffects;
 import name.cheems.butcher.entity.ModEntities;
+import name.cheems.butcher.event.CorruptionDeathAnimation;
+import name.cheems.butcher.event.CorruptionDeathHandler;
 import name.cheems.butcher.event.MeatGrowthAnimation;
 import name.cheems.butcher.fluid.ModFluids;
 import name.cheems.butcher.item.ModItemGroups;
@@ -74,6 +76,8 @@ public class Butcher implements ModInitializer {
 		ModCommands.register();
 		ModEntities.registerModEntities();
 		MeatGrowthAnimation.register();
+		CorruptionDeathHandler.register();
+		CorruptionDeathAnimation.register();
 
 		//Killing floor shenanigans
 
