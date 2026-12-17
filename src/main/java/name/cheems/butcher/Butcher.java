@@ -16,14 +16,25 @@ import name.cheems.butcher.recipe.ModRecipies;
 import name.cheems.butcher.screen.ModScreenHandlers;
 import name.cheems.butcher.sound.ModSounds;
 import name.cheems.butcher.teleport.MeatPortalTeleport;
+import name.cheems.butcher.worldgen.KillingFloorFeature;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModification;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 
+import net.minecraft.world.World;
+import net.minecraft.world.gen.GenerationStep;
+import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import net.minecraft.world.gen.feature.Feature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,6 +43,16 @@ import org.slf4j.LoggerFactory;
 public class Butcher implements ModInitializer {
 	public static final String MOD_ID = "butcher";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	public static final RegistryKey<World> KILLING_FLOOR = RegistryKey.of(RegistryKeys.WORLD, Identifier.of(MOD_ID, "killing_floor"));
+
+	public static final Feature<DefaultFeatureConfig> KILLING_FLOOR_FEATURE = new KillingFloorFeature();
+
+	public static final Identifier FEATURE_ID = Identifier.of(MOD_ID, "killing_floor_corridor");
+
+	public static final RegistryKey<net.minecraft.world.gen.feature.PlacedFeature> PLACED_FEATURE_REGISTRY_KEY =
+			RegistryKey.of(RegistryKeys.PLACED_FEATURE, FEATURE_ID);
+
 
 	@Override
 	public void onInitialize() {
@@ -53,6 +74,21 @@ public class Butcher implements ModInitializer {
 		ModCommands.register();
 		ModEntities.registerModEntities();
 		MeatGrowthAnimation.register();
+
+		//Killing floor shenanigans
+
+		Registry.register(Registries.FEATURE, FEATURE_ID, KILLING_FLOOR_FEATURE);
+
+		BiomeModifications.addFeature(context -> true, GenerationStep.Feature.SURFACE_STRUCTURES, PLACED_FEATURE_REGISTRY_KEY);
+		LOGGER.info("Killing Floor world gen Registered!");
+
+		BiomeModifications.addFeature(context -> {
+					LOGGER.info("Biome modification applied: {}", context.getBiomeKey());
+					return true;
+				},
+				GenerationStep.Feature.VEGETAL_DECORATION,
+				PLACED_FEATURE_REGISTRY_KEY
+		);
 
 		//Freaky Deaky Corruption Shit
 		CorruptionSync.registerCommon();

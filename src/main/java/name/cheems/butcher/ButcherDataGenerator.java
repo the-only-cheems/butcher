@@ -1,9 +1,6 @@
 package name.cheems.butcher;
 
-import name.cheems.butcher.datagen.ModBlockTagProvider;
-import name.cheems.butcher.datagen.ModItemTagProvider;
-import name.cheems.butcher.datagen.ModLootTableProvider;
-import name.cheems.butcher.datagen.ModModelProvider;
+import name.cheems.butcher.datagen.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -18,6 +15,7 @@ public class ButcherDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModItemTagProvider::new);
 		pack.addProvider(ModLootTableProvider::new);
 		pack.addProvider(ModModelProvider::new);
+		pack.addProvider(ModRegistryDataGenerator::new);
 
 	}
 }
