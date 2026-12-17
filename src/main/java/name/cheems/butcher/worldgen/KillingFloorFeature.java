@@ -28,7 +28,11 @@ public class KillingFloorFeature extends Feature<DefaultFeatureConfig> {
     private static final List<Identifier> CORRIDORS = List.of(
             Identifier.of(Butcher.MOD_ID, "kf_boxes"),
             Identifier.of(Butcher.MOD_ID, "kf_meat"),
-            Identifier.of(Butcher.MOD_ID, "kf_blank")
+            Identifier.of(Butcher.MOD_ID, "kf_blank"),
+            Identifier.of(Butcher.MOD_ID, "kf_drains"),
+            Identifier.of(Butcher.MOD_ID, "kf_blood_tank"),
+            Identifier.of(Butcher.MOD_ID, "kf_bone"),
+            Identifier.of(Butcher.MOD_ID, "kf_house")
     );
 
     public KillingFloorFeature() {
@@ -66,7 +70,7 @@ public class KillingFloorFeature extends Feature<DefaultFeatureConfig> {
 
         Identifier structureId = CORRIDORS.get(random.nextInt(CORRIDORS.size()));
 
-        //Butcher.LOGGER.info("Selected corridor: {}", structureId);
+        Butcher.LOGGER.info("Selected corridor: {}", structureId);
 
         Optional<StructureTemplate> template = manager.getTemplate(structureId);
 
@@ -76,8 +80,6 @@ public class KillingFloorFeature extends Feature<DefaultFeatureConfig> {
         }
 
         StructureTemplate structure = template.get();
-
-        //Butcher.LOGGER.info("Successfully loaded kf_meat! Size: {}", structure.getSize());
 
         BlockPos placementPos = new BlockPos(0, FLOOR_Y, chunkPos.getStartZ());
 
@@ -92,7 +94,7 @@ public class KillingFloorFeature extends Feature<DefaultFeatureConfig> {
                 Block.NOTIFY_LISTENERS
         );
 
-        //Butcher.LOGGER.info("Structure placement result: {}", placed);
+        Butcher.LOGGER.info("Structure placement result: {}", placed);
 
         return placed;
     }

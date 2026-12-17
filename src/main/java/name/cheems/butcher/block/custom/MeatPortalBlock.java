@@ -1,7 +1,7 @@
 package name.cheems.butcher.block.custom;
 
 import name.cheems.butcher.CorruptionManager;
-import name.cheems.butcher.teleport.MeatPortalTeleport;
+import name.cheems.butcher.event.MeatPortalTeleport;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;

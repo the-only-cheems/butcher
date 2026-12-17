@@ -17,11 +17,10 @@ import name.cheems.butcher.particle.ModParticles;
 import name.cheems.butcher.recipe.ModRecipies;
 import name.cheems.butcher.screen.ModScreenHandlers;
 import name.cheems.butcher.sound.ModSounds;
-import name.cheems.butcher.teleport.MeatPortalTeleport;
+import name.cheems.butcher.event.MeatPortalTeleport;
 import name.cheems.butcher.worldgen.KillingFloorFeature;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModification;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
