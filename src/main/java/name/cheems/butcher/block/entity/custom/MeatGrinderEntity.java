@@ -9,6 +9,7 @@ import name.cheems.butcher.recipe.MeatGrinderRecipeInput;
 import name.cheems.butcher.recipe.MeatGrinderRecipie;
 import name.cheems.butcher.recipe.ModRecipies;
 import name.cheems.butcher.screen.custom.MeatGrinderScreenHandler;
+import name.cheems.butcher.util.ModTags;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -16,6 +17,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventories;
+import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
@@ -24,18 +26,20 @@ import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public class MeatGrinderEntity extends BlockEntity implements ImplementedInventory, ExtendedScreenHandlerFactory<BlockPos> {
+public class MeatGrinderEntity extends BlockEntity implements ImplementedInventory, SidedInventory, ExtendedScreenHandlerFactory<BlockPos> {
     private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(4, ItemStack.EMPTY);
 
     private static final int INPUT_SLOT = 0;
@@ -46,6 +50,10 @@ public class MeatGrinderEntity extends BlockEntity implements ImplementedInvento
     protected final PropertyDelegate propertyDelegate;
     private int progress = 0;
     private int maxProgress = 72;
+
+    private static final int[] TOP_SLOTS = {INPUT_SLOT, BUCKET_INPUT_SLOT};
+    private static final int[] BOTTOM_SLOTS = {OUTPUT_SLOT, BLOOD_OUTPUT_SLOT};
+    private static final int[] SIDE_SLOTS = {INPUT_SLOT, BUCKET_INPUT_SLOT};
 
     public MeatGrinderEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GRINDER_BE, pos, state);
@@ -169,18 +177,15 @@ public class MeatGrinderEntity extends BlockEntity implements ImplementedInvento
 
         ItemStack output = recipe.get().value().output();
 
-        if (!canInsertItemIntoSlot(OUTPUT_SLOT, output)
-                || !canInsertItemIntoSlot(OUTPUT_SLOT, output)) {
+        if (!canInsertItemIntoSlot(OUTPUT_SLOT, output) || !canInsertAmountIntoSlot(OUTPUT_SLOT, output)) {
             return false;
         }
 
         // If an empty bucket is present, Blood Bucket must fit too.
         if (getStack(BUCKET_INPUT_SLOT).isOf(Items.BUCKET)) {
-            ItemStack bloodBucket =
-                    new ItemStack(ModFluids.BLOOD_BUCKET);
+            ItemStack bloodBucket = new ItemStack(ModFluids.BLOOD_BUCKET);
 
-            if (!canInsertItemIntoSlot(BLOOD_OUTPUT_SLOT, bloodBucket)
-                    || !canInsertItemIntoSlot(
+            if (!canInsertItemIntoSlot(BLOOD_OUTPUT_SLOT, bloodBucket) || !canInsertAmountIntoSlot(
                     BLOOD_OUTPUT_SLOT, bloodBucket)) {
                 return false;
             }
@@ -194,16 +199,14 @@ public class MeatGrinderEntity extends BlockEntity implements ImplementedInvento
                 .getFirstMatch(ModRecipies.MEAT_GRINDER_TYPE, new MeatGrinderRecipeInput(inventory.get(INPUT_SLOT)), this.getWorld());
     }
 
-    private boolean canInsertItemIntoSlot(
-            int slot, ItemStack output) {
+    private boolean canInsertItemIntoSlot(int slot, ItemStack output) {
 
         ItemStack currentStack = getStack(slot);
 
         return currentStack.isEmpty() || ItemStack.areItemsAndComponentsEqual(currentStack, output);
     }
 
-    private boolean canInsertAmountIntoSlot(
-            int slot, ItemStack output) {
+    private boolean canInsertAmountIntoSlot(int slot, ItemStack output) {
 
         ItemStack currentStack = getStack(slot);
 
@@ -239,5 +242,36 @@ public class MeatGrinderEntity extends BlockEntity implements ImplementedInvento
     @Override
     public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registryLookup) {
         return createNbt(registryLookup);
+    }
+
+    @Override
+    public int[] getAvailableSlots(Direction side) {
+        if (side == Direction.DOWN){
+            return BOTTOM_SLOTS;
+        }
+
+        if (side == Direction.UP) {
+            return TOP_SLOTS;
+        }
+
+        return SIDE_SLOTS;
+    }
+
+    @Override
+    public boolean canInsert(int slot, ItemStack stack, @Nullable Direction dir) {
+        if (slot == INPUT_SLOT) {
+            return stack.isIn(ModTags.Items.MEATS);
+        }
+
+        if (slot == BUCKET_INPUT_SLOT) {
+            return stack.isOf(Items.BUCKET);
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean canExtract(int slot, ItemStack stack, Direction dir) {
+        return slot == OUTPUT_SLOT || slot == BLOOD_OUTPUT_SLOT;
     }
 }

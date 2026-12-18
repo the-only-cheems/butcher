@@ -8,7 +8,6 @@ import name.cheems.butcher.client.CorruptionHud;
 import name.cheems.butcher.entity.ModEntities;
 import name.cheems.butcher.entity.client.CorruptionRenderer;
 import name.cheems.butcher.entity.client.MeatHookRenderer;
-import name.cheems.butcher.entity.client.TestGeoRenderer;
 import name.cheems.butcher.fluid.ModFluids;
 import name.cheems.butcher.particle.BloodParticle;
 import name.cheems.butcher.particle.ModParticles;
@@ -34,8 +33,6 @@ public class ButcherClient implements ClientModInitializer {
     public void onInitializeClient() {
 
         EntityRendererRegistry.register(ModEntities.MEAT_HOOK, MeatHookRenderer::new);
-
-        EntityRendererRegistry.register(ModEntities.TEST, TestGeoRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.CORRUPTION_VISUAL, CorruptionRenderer::new);
 

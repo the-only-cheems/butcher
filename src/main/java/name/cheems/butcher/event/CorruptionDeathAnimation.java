@@ -160,7 +160,6 @@ public class CorruptionDeathAnimation {
             player.setSneaking(false);
 
             player.setInvisible(true);
-            player.setVelocity(Vec3d.ZERO);
             player.setOnGround(true);
 
             //Fall appart

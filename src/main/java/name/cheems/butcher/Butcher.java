@@ -18,6 +18,7 @@ import name.cheems.butcher.recipe.ModRecipies;
 import name.cheems.butcher.screen.ModScreenHandlers;
 import name.cheems.butcher.sound.ModSounds;
 import name.cheems.butcher.event.MeatPortalTeleport;
+import name.cheems.butcher.util.ModTags;
 import name.cheems.butcher.worldgen.KillingFloorFeature;
 import net.fabricmc.api.ModInitializer;
 
@@ -77,7 +78,7 @@ public class Butcher implements ModInitializer {
 		MeatGrowthAnimation.register();
 		CorruptionDeathHandler.register();
 		CorruptionDeathAnimation.register();
-		ModEntities.registerAttributes();
+		ModTags.registerModTags();
 
 		//Killing floor shenanigans
 

@@ -1,13 +1,17 @@
 package name.cheems.butcher.screen.custom;
 
 import name.cheems.butcher.block.entity.custom.MeatGrinderEntity;
+import name.cheems.butcher.item.ModItems;
 import name.cheems.butcher.screen.ModScreenHandlers;
+import name.cheems.butcher.util.ModTags;
 import net.minecraft.block.Block;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
@@ -30,12 +34,32 @@ public class MeatGrinderScreenHandler extends ScreenHandler {
         this.propertyDelegate = arrayPropertyDelegate;
 
         // Input slots
-        this.addSlot(new Slot(inventory, 0, 54, 19));
-        this.addSlot(new Slot(inventory, 1, 54, 51));
+        this.addSlot(new Slot(inventory, 0, 54, 19){
+            @Override
+            public boolean canInsert(ItemStack stack){
+                return stack.isIn(ModTags.Items.MEATS);
+            }
+        });
+        this.addSlot(new Slot(inventory, 1, 54, 51){
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return stack.isOf(Items.BUCKET);
+            }
+        });
 
         // Output slots
-        this.addSlot(new Slot(inventory, 2, 104, 19));
-        this.addSlot(new Slot(inventory, 3, 104, 50));
+        this.addSlot(new Slot(inventory, 2, 104, 19){
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return false;
+            }
+        });
+        this.addSlot(new Slot(inventory, 3, 104, 50){
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return false;
+            }
+        });
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
