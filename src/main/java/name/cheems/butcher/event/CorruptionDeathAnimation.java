@@ -2,6 +2,8 @@ package name.cheems.butcher.event;
 
 import name.cheems.butcher.Butcher;
 import name.cheems.butcher.CorruptionManager;
+import name.cheems.butcher.entity.CorruptionVisualEntity;
+import name.cheems.butcher.entity.ModEntities;
 import name.cheems.butcher.particle.ModParticles;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -9,7 +11,6 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
@@ -21,9 +22,9 @@ import java.util.UUID;
 
 public class CorruptionDeathAnimation {
 
-    private static final int SINK_DURATION = 8;
+    private static final int FALL_APART_DURATION = 241;
     private static final int TRAVEL_DURATION = 128;
-    private static final int RISE_DURATION = 8;
+    private static final int RISE_DURATION = 100;
 
     private static final int ESCAPE_RADIUS = 50;
 
@@ -50,6 +51,8 @@ public class CorruptionDeathAnimation {
         boolean wasInvisible;
         boolean hadNoGravity;
         boolean wasInvulnerable;
+
+        CorruptionVisualEntity visual;
 
         Animation(ServerPlayerEntity player, BlockPos destination) {
             this.world = player.getServerWorld();
@@ -90,21 +93,36 @@ public class CorruptionDeathAnimation {
             return false;
         }
 
-        CorruptionManager manager = CorruptionManager.get(player.getServer());
+        Animation animation = new Animation(player, destination);
 
-        if (!manager.activateCorruptionTotem(player)) {
+        CorruptionVisualEntity visual = spawnVisual(
+                animation.world,
+                uuid,
+                animation.startX,
+                animation.startY,
+                animation.startZ,
+                animation.yaw,
+                true);
+
+        if (visual == null) {
             return false;
         }
 
-        Animation animation = new Animation(player, destination);
+        CorruptionManager manager = CorruptionManager.get(player.getServer());
+
+        if (!manager.activateCorruptionTotem(player)) {
+            visual.discard();
+            return false;
+        }
+
+        animation.visual = visual;
 
         ANIMATIONS.put(uuid, animation);
 
-        // Prevent movement and damage during the animation.
+        player.setInvisible(true);
         player.setNoGravity(true);
         player.setInvulnerable(true);
         player.setVelocity(Vec3d.ZERO);
-
         player.setHealth(1.0F);
 
         spawnBloodBurst(player);
@@ -125,6 +143,11 @@ public class CorruptionDeathAnimation {
             Animation animation = entry.getValue();
 
             if (player == null || !player.isAlive()) {
+
+                if (animation.visual != null) {
+                    animation.visual.discard();
+                }
+
                 iterator.remove();
                 continue;
             }
@@ -132,48 +155,112 @@ public class CorruptionDeathAnimation {
             animation.tick++;
 
             player.setVelocity(Vec3d.ZERO);
+            player.velocityModified = true;
+            player.setSprinting(false);
+            player.setSneaking(false);
 
-            if (animation.tick <= SINK_DURATION) {
+            player.setInvisible(true);
+            player.setVelocity(Vec3d.ZERO);
+            player.setOnGround(true);
 
-                sink(player, animation);
+            //Fall appart
+            if (animation.tick <= FALL_APART_DURATION) {
 
-            } else if (animation.tick <= SINK_DURATION + TRAVEL_DURATION) {
+                double progress = (double) animation.tick / FALL_APART_DURATION;
+
+                double y = animation.startY - progress * 1.25;
+
+                spawnBloodTrail(
+                        animation.world,
+                        animation.startX,
+                        y,
+                        animation.startZ
+                );
+            }
+
+            //Move
+            else if (animation.tick <= FALL_APART_DURATION + TRAVEL_DURATION) {
+
+                if (animation.tick == FALL_APART_DURATION + 1) {
+
+                    if (animation.visual != null) {
+                        animation.visual.discard();
+                        animation.visual = null;
+                    }
+                }
 
                 travel(player, animation);
+            }
 
-            } else if (animation.tick <= SINK_DURATION + TRAVEL_DURATION + RISE_DURATION) {
+            //Reappear
+            else if (animation.tick <= FALL_APART_DURATION + TRAVEL_DURATION + RISE_DURATION) {
 
-                rise(player, animation);
+                if (animation.tick == FALL_APART_DURATION + TRAVEL_DURATION + 1) {
 
-            } else {
+                    double undergroundY = animation.destinationY - 2.0625;
+
+                    animation.visual = spawnVisual(
+                            animation.world,
+                            player.getUuid(),
+                            animation.destinationX,
+                            undergroundY,
+                            animation.destinationZ,
+                            animation.yaw,
+                            false
+                    );
+
+                    if (animation.visual == null) {
+                        finish(player, animation);
+                        iterator.remove();
+                        continue;
+                    }
+                }
+                reappear(animation);
+
+                spawnBloodTrail(
+                        animation.world,
+                        animation.destinationX,
+                        animation.destinationY - 1.0,
+                        animation.destinationZ);
+            }
+            else {
 
                 finish(player, animation);
                 iterator.remove();
-
             }
         }
     }
 
-    //Sink into the ground
+    private static CorruptionVisualEntity spawnVisual(ServerWorld world, UUID owner,
+                                                      double x, double y, double z,
+                                                      float yaw, boolean fallAppart){
 
-    private static void sink(ServerPlayerEntity player, Animation animation) {
+        CorruptionVisualEntity visual = new CorruptionVisualEntity(ModEntities.CORRUPTION_VISUAL, world);
 
-        double progress = (double) animation.tick / SINK_DURATION;
+        visual.setOwnerUuid(owner);
 
-        double y = animation.startY - (progress * 1.25);
+        visual.refreshPositionAndAngles(x,y,z, yaw, 0.0F);
 
-        teleport(player, animation, animation.startX, y, animation.startZ);
+        //Butcher.LOGGER.info("requested yaw = " + yaw + ", entity yaw = " + visual.getYaw() + ", previous yaw = " + visual.prevYaw);
 
-        spawnBloodTrail(animation.world, animation.startX, y, animation.startZ);
+        if (!world.spawnEntity(visual)){
+            return null;
+        }
+
+        if (fallAppart){
+            visual.playFallAppart();
+        } else{
+            visual.playReappear();
+        }
+
+        return visual;
     }
 
     // Travel
 
     private static void travel(ServerPlayerEntity player, Animation animation) {
 
-        player.setInvisible(true);
-
-        int travelTick = animation.tick - SINK_DURATION;
+        int travelTick = animation.tick - FALL_APART_DURATION;
 
         double progress = (double) travelTick / TRAVEL_DURATION;
 
@@ -182,40 +269,49 @@ public class CorruptionDeathAnimation {
         double startY = animation.startY - 1.25;
         double destinationY = animation.destinationY - 1.25;
 
+        //I'm lerping so hard rn
         double x = lerp(animation.startX, animation.destinationX, progress);
+
         double y = lerp(startY, destinationY, progress);
+
         double z = lerp(animation.startZ, animation.destinationZ, progress);
 
         teleport(player, animation, x, y, z);
 
+        player.setInvisible(true);
+
         spawnBloodTrail(animation.world, x, y + 0.5, z);
     }
 
-    //Rise from the ground
+    private static void reappear(Animation animation) {
+        if (animation.visual == null || animation.visual.isRemoved()) {
+            return;
+        }
 
-    private static void rise(ServerPlayerEntity player, Animation animation) {
+        float progress = Math.min(1.0f, (float) (animation.tick - FALL_APART_DURATION - TRAVEL_DURATION) / RISE_DURATION);
 
-        player.setInvisible(animation.wasInvisible);
-        player.setInvisible(false);
+        float eased = 1.0f - (1.0f - progress) * (1.0f - progress);
 
-        int riseTick = animation.tick - SINK_DURATION - TRAVEL_DURATION;
+        double undergroundY = animation.destinationY - 2.0625;
+        double y = undergroundY + 2.0625 * eased;
 
-        double progress = (double) riseTick / RISE_DURATION;
-
-        double y = animation.destinationY - 1.25 + (progress * 1.25);
-
-        teleport(player, animation, animation.destinationX, y, animation.destinationZ);
-
-        spawnBloodTrail(animation.world, animation.destinationX, y, animation.destinationZ);
+        animation.visual.setPosition(animation.destinationX, y, animation.destinationZ);
     }
 
     private static void finish(ServerPlayerEntity player, Animation animation) {
 
+        if (animation.visual != null) {
+            animation.visual.discard();
+            animation.visual = null;
+        }
+
         teleport(player, animation, animation.destinationX, animation.destinationY, animation.destinationZ);
 
+        player.setInvisible(animation.wasInvisible);
         player.setNoGravity(animation.hadNoGravity);
         player.setInvulnerable(animation.wasInvulnerable);
 
+        player.setVelocity(Vec3d.ZERO);
         player.setHealth(1.0F);
 
         player.addStatusEffect(new StatusEffectInstance(

@@ -77,6 +77,7 @@ public class Butcher implements ModInitializer {
 		MeatGrowthAnimation.register();
 		CorruptionDeathHandler.register();
 		CorruptionDeathAnimation.register();
+		ModEntities.registerAttributes();
 
 		//Killing floor shenanigans
 
