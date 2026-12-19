@@ -72,8 +72,7 @@ public class MeatHookEntity extends ThrownEntity {
         }
 
         // This makes it so if target dies it dies
-        if (!hookedEntity.isAlive() || !(this.getOwner() instanceof PlayerEntity player)
-                || !player.isAlive()) {
+        if (!hookedEntity.isAlive() || !(this.getOwner() instanceof PlayerEntity player) || !player.isAlive()) {
             this.discard();
             return;
         }
@@ -82,17 +81,43 @@ public class MeatHookEntity extends ThrownEntity {
 
         double distance = direction.length();
 
-        // Stop pulling
-        if (distance < 1.5) {
+        // Stop pulling if too close or too far
+        if (distance < 1.5 || distance > 25) {
             this.discard();
             return;
         }
 
-        direction = direction.normalize();
+        Vec3d horizontalDirection = new Vec3d(direction.x, 0, direction.z).normalize();
 
-        Vec3d pullVelocity = direction.multiply(0.08);
+        boolean blocked = !this.getWorld().isSpaceEmpty(hookedEntity, hookedEntity.getBoundingBox().offset(
+                horizontalDirection.multiply(0.2)));
 
-        hookedEntity.addVelocity(pullVelocity);
+        if (blocked) {
+            boolean canMoveUp = this.getWorld().isSpaceEmpty(hookedEntity, hookedEntity.getBoundingBox().offset(0, 0.25, 0));
+            if (canMoveUp) {
+
+                // Pull the entity upwards along the wall.
+                hookedEntity.setVelocity(
+                        horizontalDirection.x * 0.08,
+                        Math.max(hookedEntity.getVelocity().y, 0.28),
+                        horizontalDirection.z * 0.08
+                );
+            }else{
+
+                hookedEntity.setVelocity(
+                        horizontalDirection.x * 0.08,
+                        hookedEntity.getVelocity().y,
+                        horizontalDirection.z * 0.08
+                );
+            }
+        } else {
+            direction = direction.normalize();
+
+            Vec3d pullVelocity = direction.multiply(0.08);
+
+            hookedEntity.setVelocity(hookedEntity.getVelocity().add(pullVelocity));
+        }
+
         hookedEntity.velocityModified = true;
 
         this.setPosition(
