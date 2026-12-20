@@ -43,6 +43,9 @@ import org.slf4j.LoggerFactory;
 
 
 public class Butcher implements ModInitializer {
+
+	//This is a test to see if comitting works
+
 	public static final String MOD_ID = "butcher";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
